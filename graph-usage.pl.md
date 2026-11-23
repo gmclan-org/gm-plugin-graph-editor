@@ -67,8 +67,14 @@ function routes_build_search_graph() {
 
 Uwagi:
 
-- `sd_graph.connect(a, b, dist)` zawsze łączy w **obie** strony. Ponieważ plugin obsługuje krawędzie skierowane,
-  powyższy przykład łączy wierzchołki po jednym kierunku przez `sd_graph_vertex.connect`.
+- Skierowane vs nieskierowane: dijkstra-graph ma dwa sposoby łączenia i różnią się one kierunkiem.
+  - `graph.connect(a, b, dist)` tworzy połączenie **w obie strony** (a -> b i b -> a). To krawędź *nieskierowana*.
+  - `vertex_a.connect(vertex_b, dist)` tworzy połączenie **tylko w jedną stronę** (a -> b). To krawędź *skierowana*.
+
+  Plugin obsługuje oba rodzaje, więc przykład wywołuje bezpośrednio `vertex.connect`: zawsze `a -> b`, a `b -> a`
+  tylko gdy krawędź nie jest skierowana (`directed: false`). Przy krawędzi skierowanej istnieje tylko `a -> b`, więc
+  wyszukiwanie może przejść z `a` do `b`, ale nigdy z powrotem. Skrót tylko dla krawędzi nieskierowanych:
+  `_graph.connect(string(_e.a), string(_e.b), _cost)`.
 - Chcesz kosztów innych niż odległość w pikselach (teren, zamknięte drzwi)? Nadaj krawędziom w pluginie liczbową
   właściwość (np. `cost`) i użyj `_e.props.cost` zamiast `_e.length`.
 - Graf jest statyczny, więc zbuduj go raz (np. w Create kontrolera albo w zmiennej globalnej) i używaj ponownie.

@@ -67,8 +67,13 @@ function routes_build_search_graph() {
 
 Notes:
 
-- `sd_graph.connect(a, b, dist)` always connects **both** ways. Because the plugin supports directed edges, the example
-  above connects the vertices one direction at a time with `sd_graph_vertex.connect`.
+- Directed vs undirected: dijkstra-graph has two ways of connecting, and they differ in direction.
+  - `graph.connect(a, b, dist)` creates a connection **both ways** (a -> b and b -> a). That is an *undirected* edge.
+  - `vertex_a.connect(vertex_b, dist)` creates **only one way** (a -> b). That is a *directed* edge.
+
+  The plugin supports both kinds, so the example calls `vertex.connect` directly: always `a -> b`, and `b -> a` only
+  when the edge is not directed (`directed: false`). For a directed edge only `a -> b` exists, so the search can go
+  from `a` to `b` but never back. Equivalent shortcut for undirected edges only: `_graph.connect(string(_e.a), string(_e.b), _cost)`.
 - Want costs other than pixel distance (terrain, locked doors)? Give edges a numeric property in the plugin (say
   `cost`) and use `_e.props.cost` instead of `_e.length`.
 - The graph is static, so build it once (for example in a controller's Create event, or keep it in a global) and reuse it.
