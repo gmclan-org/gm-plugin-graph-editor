@@ -123,7 +123,8 @@ if (global.search != undefined and global.search.pass()) {
   wyszukiwanie wypisuje w konsoli każdy odwiedzony węzeł.
 - `sd_graph_search` trzyma listę wszystkich wierzchołków, więc twórz nowy obiekt dla każdego zapytania; nie używaj
   ponownie zakończonego wyszukiwania.
-- Powiązania z instancjami w eksporcie są opcjonalne: użyj `_node.inst` (gdy włączone), by znaleźć obiekt, do którego
-  węzeł jest przypięty.
+- Powiązania z instancjami w eksporcie są opcjonalne. Gdy włączone, `_node.inst` jest referencją do instancji w pokoju,
+  do której węzeł jest przypięty, albo `noone`, gdy jej nie ma. Przed użyciem sprawdź `instance_exists(_node.inst)`:
+  instancja istnieje tylko wtedy, gdy jej pokój jest załadowany.
 - Po dodaniu lub przesunięciu węzłów skrypt jest generowany ponownie przy zapisie; potem przebuduj graf wyszukiwania
   (uruchom grę od nowa).

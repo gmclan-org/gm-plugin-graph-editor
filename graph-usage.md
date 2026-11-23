@@ -121,5 +121,7 @@ if (global.search != undefined and global.search.pass()) {
 - Set `OPTION_SHOW_GRAPH_DEBUG` to `false` in `graphs` (dijkstra-graph's macro) once everything works, or the search
   prints every visited node to the console.
 - `sd_graph_search` keeps a list of every vertex, so create a fresh one for each query; do not reuse a finished search.
-- Instance links in the export are optional: use `_node.inst` (when enabled) to find the object a node is attached to.
+- Instance links in the export are optional. When enabled, `_node.inst` is a reference to the room instance the node is
+  attached to, or `noone` when it has none. Check it with `instance_exists(_node.inst)` before use: the instance exists
+  only while its room is loaded.
 - After you add or move nodes the script is regenerated on save; rebuild your search graph afterwards (restart the game).
