@@ -1,0 +1,18 @@
+{
+  "name": "@gmclan-org/routesgraph",
+  "version": "0.1.0",
+  "description": "Adds a routes graphs editor to the IDE.",
+  "keywords": [],
+  "author": "gmclan.org",
+  "license": "",
+  "gm": {
+    "destination": "gmclan-org/routesgraph",
+    "displayName": "Routes Graph",
+    "shortDescription": "Adds a routes graphs editor to the IDE.",
+    "notifyOfUpdates": true
+  },
+  "files": [
+    "RoutesGraph.dll",
+    "RoutesGraph.gmplugin"
+  ]
+}
