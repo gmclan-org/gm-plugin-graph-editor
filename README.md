@@ -33,6 +33,9 @@ interpret anything about your game - costs, movement rules and the like are prop
 - Export: choose a script in the settings tab and the plugin writes an enum of the nodes plus a function with the
   graph data into it (same name as the script), automatically when you save or leave a room. Validation problems are
   reported in the Output console.
+- Finding routes: the plugin only describes the graph. To search it, combine the export with
+  [gmclan-org/dijkstra-graph](https://github.com/gmclan-org/dijkstra-graph) (Dijkstra shortest path in GameMaker) -
+  see [graph-usage.md](graph-usage.md) for a step-by-step guide ([po polsku](graph-usage.pl.md)).
 - Renaming or duplicating a room carries its graph along.
 - An installed but unused plugin leaves no files in your project: files appear only after you actually use it.
 - Safety copies (`*.graph.bak`, `*.graph.external.bak`) are added to the project's `.gitignore` when it has one.
