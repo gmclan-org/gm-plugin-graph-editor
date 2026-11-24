@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.0 - 2026-11-24
+
+- **Trigger areas**: circle, ellipse, rectangle, triangle and polygon, drawn in the room editor with a shape button
+  (dropdown with icons) and exported as `<script>_areas()` with `contains(x, y)`; see [trigger-areas.md](trigger-areas.md).
+  Areas live in the room's `.graph` file, follow room rename/duplicate and support undo/redo.
+- **Setup step**: a project has to be set up first (**Plugins → Routes Graph Settings...** → *Setup Graphs for this
+  project*). Until then the plugin writes no files, so renaming a room in a project that does not use it no longer
+  creates `RoutesGraph.graph`.
+- New **Plugins → Routes Graph Settings...** menu entry (joins an existing "Plugins" menu).
+- Settings redesigned: sections, two tabs (Settings / Links between rooms), prefixes for new nodes and areas,
+  **Unlink missing instances**, **Delete all graphs** (asks twice).
+- Links between rooms: the same link cannot be added twice; trash icon instead of "X".
+- Export no longer writes a link to a room instance that does not exist any more (it is exported as `noone`).
+- Pending changes are saved after 5 seconds without edits, not only on project save.
+- Docs: new guides for using the graph (neighbours, routes with and without Dijkstra) and for trigger areas.
+
 ## v0.1.1 - 2026-11-23
 
 - Exported `inst` is now a reference to the room instance (`noone` when the node has none) instead of a string with its name. Code that read `inst` as a string needs updating; use `instance_exists(node.inst)`.

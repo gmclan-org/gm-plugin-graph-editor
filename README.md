@@ -20,24 +20,41 @@ Made by @gnysek from [gmclan.org](https://gmclan.org).
 > [!IMPORTANT]
 > Transparency notice: this plugin was made with the help of AI, but QA is always done by a human.
 
+![A room with a graph and trigger areas, drawn in the Room Editor](img/graph-example.png)
+
 ## What it does
 
-A generic graph editor inside the Room Editor: nodes and edges per room, drawn over the room. The plugin does not
-interpret anything about your game - costs, movement rules and the like are properties you define yourself.
+A generic graph editor inside the Room Editor: nodes and edges per room, drawn over the room, plus **trigger areas**
+(circle, ellipse, rectangle, triangle, polygon). The plugin does not interpret anything about your game - costs,
+movement rules, what a zone does and the like are yours to define.
+
+**Start here:**
+
+- [Using the exported graph](graph-usage.md) - get a node, list its neighbours, follow connections, find a route with
+  or without Dijkstra ([po polsku](graph-usage.pl.md)).
+- [Trigger areas](trigger-areas.md) - draw zones and test points against them with one call
+  ([po polsku](trigger-areas.pl.md)).
+- Open **Plugins → Routes Graph Settings...** in a project and press **Setup Graphs for this project** to begin.
 
 - Tools in the room toolbar: add, move, connect, disconnect, change edge direction, properties, delete (right click
   deletes in add/move mode, double click opens properties). Undo/redo uses the IDE's own stack.
 - Nodes have a name, a colour, optional links to room instances, tags and properties; edges can be directed and have
   properties. Node ids are unique across the project and never reused.
+- **Trigger areas**: draw a circle, ellipse, rectangle, triangle or any simple polygon (no rotation, up to 32 points).
+  They are exported as GML objects with `contains(x, y)`, built once and backed by GameMaker's own `point_in_*`
+  functions. See [Trigger areas](trigger-areas.md).
 - Optional links between rooms (a table in the plugin settings tab).
 - Export: choose a script in the settings tab and the plugin writes an enum of the nodes plus a function with the
   graph data into it (same name as the script), automatically when you save or leave a room. Validation problems are
   reported in the Output console.
-- Finding routes: the plugin only describes the graph. To search it, combine the export with
-  [gmclan-org/dijkstra-graph](https://github.com/gmclan-org/dijkstra-graph) (Dijkstra shortest path in GameMaker) -
-  see [graph-usage.md](graph-usage.md) for a step-by-step guide ([po polsku](graph-usage.pl.md)).
+- Finding routes: the plugin only describes the graph. [graph-usage.md](graph-usage.md) shows how to list neighbours,
+  find the route with the fewest steps in about twenty lines of GML, or find the shortest one with
+  [gmclan-org/dijkstra-graph](https://github.com/gmclan-org/dijkstra-graph) ([po polsku](graph-usage.pl.md)).
 - Renaming or duplicating a room carries its graph along.
-- An installed but unused plugin leaves no files in your project: files appear only after you actually use it.
+- An installed but unused plugin leaves no files in your project: nothing is written until you press **Setup Graphs for
+  this project** in **Plugins → Routes Graph Settings...**.
+- Settings are in one tab with sections (output, graph features, naming, validation and export) and a second tab for
+  links between rooms. A **Delete all graphs** button (asks twice) clears every room's graph.
 - Safety copies (`*.graph.bak`, `*.graph.external.bak`) are added to the project's `.gitignore` when it has one.
 
 ## Install
