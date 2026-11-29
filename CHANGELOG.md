@@ -1,4 +1,8 @@
-# Changelog
+﻿# Changelog
+
+## v0.2.1 - 2026-11-29
+
+- Fixed: nodes, edges and trigger areas were not drawn (and could not be created) in a room with a visible Filter or Effects layer. The overlay now lives inside the room container, so it is drawn together with the layers.
 
 ## v0.2.0 - 2026-11-24
 
