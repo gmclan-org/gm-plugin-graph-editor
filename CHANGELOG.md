@@ -2,7 +2,7 @@
 
 ## v0.2.2 - 2026-11-30
 
-- TODO: describe what changed in this release.
+- Fixed: installing from the GMPM registry failed ("Could not find a part of the path ...gm-plugin-graph-editor"). The package's package.json name/destination now match the registry id (@gmclan-org/gm-plugin-graph-editor). v0.2.1 cannot be installed via GMPM - use v0.2.2 or newer.
 
 ## v0.2.1 - 2026-11-29
 
