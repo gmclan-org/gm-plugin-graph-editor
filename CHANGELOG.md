@@ -1,4 +1,8 @@
-ï»¿# Changelog
+# Changelog
+
+## v0.2.2 - 2026-11-30
+
+- TODO: describe what changed in this release.
 
 ## v0.2.1 - 2026-11-29
 
@@ -9,10 +13,10 @@
 - **Trigger areas**: circle, ellipse, rectangle, triangle and polygon, drawn in the room editor with a shape button
   (dropdown with icons) and exported as `<script>_areas()` with `contains(x, y)`; see [trigger-areas.md](trigger-areas.md).
   Areas live in the room's `.graph` file, follow room rename/duplicate and support undo/redo.
-- **Setup step**: a project has to be set up first (**Plugins â†’ Routes Graph Settings...** â†’ *Setup Graphs for this
+- **Setup step**: a project has to be set up first (**Plugins › Routes Graph Settings...** › *Setup Graphs for this
   project*). Until then the plugin writes no files, so renaming a room in a project that does not use it no longer
   creates `RoutesGraph.graph`.
-- New **Plugins â†’ Routes Graph Settings...** menu entry (joins an existing "Plugins" menu).
+- New **Plugins › Routes Graph Settings...** menu entry (joins an existing "Plugins" menu).
 - Settings redesigned: sections, two tabs (Settings / Links between rooms), prefixes for new nodes and areas,
   **Unlink missing instances**, **Delete all graphs** (asks twice).
 - Links between rooms: the same link cannot be added twice; trash icon instead of "X".
