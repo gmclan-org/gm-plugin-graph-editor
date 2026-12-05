@@ -73,15 +73,15 @@ Areas go into the **same script** as the graph. Nothing extra to switch on: the 
 has at least one area. If your target script is called `graph_data`, you get:
 
 ```gml
-graph_data_areas()   // builds everything once and returns the SAME struct every time: do not modify or destroy it
+graph_data_areas.list      // built once at game start: do not modify or destroy it
 ```
 
-It returns `{ list, by_name }`:
+It has `list` and `by_name`:
 
 ```gml
-var _areas = graph_data_areas();
-_areas.list      // array of every area of the project, in a fixed order
-_areas.by_name   // struct: _areas.by_name.hub_area_1  (the global name)
+graph_data_areas.list      // array of every area of the project, in a fixed order
+graph_data_areas.list_size // number of areas in list
+graph_data_areas.by_name   // struct: graph_data_areas.by_name.hub_area_1  (the global name)
 ```
 
 Every area is a struct with these fields:
@@ -102,12 +102,11 @@ and, depending on the shape:
 | ellipse | `cx`, `cy`, `rx`, `ry` |
 | triangle, polygon | `tris`: a flat array with 6 numbers (3 points) per triangle |
 
-All areas inherit from one constructor, so you can check what you hold:
+All shapes inherit from one constructor, so you can check what you hold:
 
 ```gml
-is_instanceof(_a, RoutesArea)           // any area
-is_instanceof(_a, RoutesAreaPolygon)    // polygons AND triangles (RoutesAreaTriangle inherits RoutesAreaPolygon)
-is_instanceof(_a, RoutesAreaCircle)     // RoutesAreaEllipse, RoutesAreaRectangle likewise
+is_instanceof(_a, graph_data_area_base)       // any area: every shape inherits it
+is_instanceof(_a, graph_data_area_polygon)    // polygons AND triangles (tell them apart by kind); _circle, _ellipse, _rectangle likewise
 ```
 
 ---
@@ -117,7 +116,7 @@ is_instanceof(_a, RoutesAreaCircle)     // RoutesAreaEllipse, RoutesAreaRectangl
 **Is the player inside a named zone?**
 
 ```gml
-var _door = graph_data_areas().by_name.hub_area_1;
+var _door = graph_data_areas.by_name.hub_area_1;
 if (_door.contains(obj_player.x, obj_player.y)) {
     room_goto(room_b);
 }
@@ -127,7 +126,7 @@ if (_door.contains(obj_player.x, obj_player.y)) {
 
 ```gml
 function routes_areas_at(_x, _y) {
-    var _list = graph_data_areas().list, _hits = [];
+    var _list = graph_data_areas.list, _hits = [];
     for (var i = 0; i < array_length(_list); i++) {
         var _a = _list[i];
         if (_a.room == room && _a.contains(_x, _y)) array_push(_hits, _a);
@@ -144,7 +143,7 @@ inside = {};            // names of the areas the player was in last step
 
 // obj_player, Step
 var _now = {};
-var _list = graph_data_areas().list;
+var _list = graph_data_areas.list;
 for (var i = 0; i < array_length(_list); i++) {
     var _a = _list[i];
     if (_a.room != room || !_a.contains(x, y)) continue;

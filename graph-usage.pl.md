@@ -25,7 +25,7 @@ Przykłady używają skryptu `graph_data` i enuma `Node`. U ciebie będą to naz
 2. Kliknij **Setup Graphs for this project**. Dopóki tego nie zrobisz, plugin nie zapisuje nic w projekcie.
 3. Wybierz **skrypt, który przyjmie wygenerowany kod** (użyj osobnego skryptu: jest nadpisywany przy każdym eksporcie).
 4. Rysuj węzły i krawędzie w pokoju (pasek narzędzi edytora pokoju, tryb edycji). Skrypt jest generowany ponownie przy
-   zapisie projektu albo przy wyjściu z trybu edycji. **Export now** w ustawieniach robi to na żądanie.
+   zapisie projektu (uruchomienie i budowanie gry najpierw go zapisują). **Export now** w ustawieniach robi to na żądanie.
 
 I tyle: od teraz w grze istnieją `graph_data()` i enum `Node`.
 

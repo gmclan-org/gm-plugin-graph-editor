@@ -75,15 +75,15 @@ Obszary trafiają do **tego samego skryptu** co graf. Niczego nie trzeba włącz
 przynajmniej jeden obszar. Jeśli skrypt nazywa się `graph_data`, dostajesz:
 
 ```gml
-graph_data_areas()   // buduje wszystko raz i za każdym razem zwraca TĘ SAMĄ strukturę: nie modyfikuj jej i nie niszcz
+graph_data_areas.list      // budowane raz przy starcie gry: nie modyfikuj ich i nie niszcz
 ```
 
-Zwraca `{ list, by_name }`:
+Zawiera `list` i `by_name`:
 
 ```gml
-var _areas = graph_data_areas();
-_areas.list      // tablica wszystkich obszarów projektu, w stałej kolejności
-_areas.by_name   // struktura: _areas.by_name.hub_area_1  (nazwa globalna)
+graph_data_areas.list      // tablica wszystkich obszarów projektu, w stałej kolejności
+graph_data_areas.list_size // liczba obszarów w list
+graph_data_areas.by_name   // struktura: graph_data_areas.by_name.hub_area_1  (nazwa globalna)
 ```
 
 Każdy obszar to struktura z polami:
@@ -104,12 +104,11 @@ oraz zależnie od kształtu:
 | elipsa | `cx`, `cy`, `rx`, `ry` |
 | trójkąt, wielokąt | `tris`: płaska tablica, 6 liczb (3 punkty) na trójkąt |
 
-Wszystkie obszary dziedziczą po jednym konstruktorze, więc można sprawdzić, co się trzyma:
+Wszystkie kształty dziedziczą po jednym konstruktorze, więc można sprawdzić, co się trzyma:
 
 ```gml
-is_instanceof(_a, RoutesArea)           // dowolny obszar
-is_instanceof(_a, RoutesAreaPolygon)    // wielokąty ORAZ trójkąty (RoutesAreaTriangle dziedziczy po RoutesAreaPolygon)
-is_instanceof(_a, RoutesAreaCircle)     // podobnie RoutesAreaEllipse, RoutesAreaRectangle
+is_instanceof(_a, graph_data_area_base)       // dowolny obszar: dziedziczy po nim każdy kształt
+is_instanceof(_a, graph_data_area_polygon)    // wielokąty ORAZ trójkąty (rozróżnisz je po kind); podobnie _circle, _ellipse, _rectangle
 ```
 
 ---
@@ -119,7 +118,7 @@ is_instanceof(_a, RoutesAreaCircle)     // podobnie RoutesAreaEllipse, RoutesAre
 **Czy gracz jest w nazwanej strefie?**
 
 ```gml
-var _door = graph_data_areas().by_name.hub_area_1;
+var _door = graph_data_areas.by_name.hub_area_1;
 if (_door.contains(obj_player.x, obj_player.y)) {
     room_goto(room_b);
 }
@@ -129,7 +128,7 @@ if (_door.contains(obj_player.x, obj_player.y)) {
 
 ```gml
 function routes_areas_at(_x, _y) {
-    var _list = graph_data_areas().list, _hits = [];
+    var _list = graph_data_areas.list, _hits = [];
     for (var i = 0; i < array_length(_list); i++) {
         var _a = _list[i];
         if (_a.room == room && _a.contains(_x, _y)) array_push(_hits, _a);
@@ -146,7 +145,7 @@ inside = {};            // nazwy obszarów, w których gracz był w poprzednim k
 
 // obj_player, Step
 var _now = {};
-var _list = graph_data_areas().list;
+var _list = graph_data_areas.list;
 for (var i = 0; i < array_length(_list); i++) {
     var _a = _list[i];
     if (_a.room != room || !_a.contains(x, y)) continue;

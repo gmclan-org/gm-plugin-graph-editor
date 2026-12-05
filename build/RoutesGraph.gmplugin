@@ -1,6 +1,6 @@
 {
   "name": "RoutesGraph",
-  "bundle_version": "0.2.2",
+  "bundle_version": "0.3.0",
   "bundle_description": "Adds a routes graphs editor to the IDE.",
   "required": false,
   "feature_flag": null,
@@ -8,22 +8,22 @@
     {
       "plugin_name": "RoutesGraph",
       "localised_name": "Routes Graph",
-      "plugin_version": "0.2.2",
+      "plugin_version": "0.3.0",
       "type": "System",
       "plugin_data": null,
       "description": "Adds a routes graphs editor to the IDE.",
       "required_assemblies": [
         {
           "assembly_name": "RoutesGraph",
-          "version": "0.2.2",
+          "version": "0.3.0",
           "path": "RoutesGraph.dll",
-          "checksum": "cV3xFotLGzH8NHOU\u002BLOiSMtW5goOfSs1eB5mHuHkkV0="
+          "checksum": "i/9L9FudH\u002BQFyye\u002BfnciqNoKtX\u002BYsV740MA/FAy/3rs="
         }
       ],
       "dependencies": []
     }
   ],
   "author": "gmclan.org",
-  "signature": "RGMfyLpG\u002B\u002Bo6\u002Bx7KRQjxlKElt6oaoJ8Ma8qUzhYdRVfnNlSgbKcUeEdA59Pfn\u002BPEa7jYlvDub0q2/anDgQ0H74fXQK/MWEjsRrn\u002Bdo2gmfAD781Y0dXeO8U2Yz616y8mBgBn1uCWqhQx3j0xAb2w8akpEDYmOxJ5izZAnK4SNNk7/1WHPhCm6ASd2TbMMoYb182sOEJSYvD8Z4vu9j\u002B9yoHyZYp8qNahO9nRl6q2m9kRanZAarJ7N7ZRO6IILw/oOCaw8PgvN4DmRl1WQEW6OZLVOrI7fk2ZLoKU5xdOrYG2QW8lZiKN20Sp5LxINUzaVAxF9rGVHK8RvZgtyrUgwA==",
-  "verify": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAte0P2x8zGTKla4e0fYU83SI0aFSDytxLnWKYsMcWIwFqITg/Sm8MuE29Fu8iCEeJrCq5SeeCy0J68RHN0RIJ14ZyvtrdBvY7iYuBDegJOAM/SdD4FZ58VA4F0BoeHK6N9SgX9bF8C3ykjhrrQVT0xNBudLv81CJXW5fhGHK3X4r1bR1\u002BffOQqahnue7jH1ghvF1urzL2E\u002BRijauAtr5mIjeyl3YnPXWCnJ8E9SXHGg1aqdsy1N2c\u002BWwqM\u002BcjT2Ef5JQbE239M2/HxZ7WvNCn7NfhB6U5ymO4Jp9c6cWVqX0mEFpET2RbwZk8PBn1PSHlQeZH\u002BblmKO2jNxMITU2XJQIDAQAB"
+  "signature": "AhEBx59AvJXUDCiR9WKduD/5unIDQ3dUC7ZhOri4l9MHF/Q1O5eTmRk8TTESMlzDpIphuawJARNSUHMzasmd87ANx/JLDDQ4EAuuSD4Rn5UStUCkAWHpO1i3c1LWId85KCjuILmZw7NaYCGZuFuItUMgZ7fr1mHqeN2TmFFzaQePM98YVCkDB78HM4hc14upeDWr3aH5jXI8jzawLCIKr5MnrXXs3SaJ/zmF\u002Ba1Q5vLTx1R/5pPgthAARPtlbpMJQ\u002B7336o8PiWBHXt\u002Bg2dBwmkS6oS0UwgYF\u002B6qoHcbeZuIjJlQkgj8Ao4Y9yUyEaIuJlGLpr443\u002BEeKm3QUW1NyQ==",
+  "verify": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqe8ePVTFd4X/FzXvMjltEEGo46ZVE60qZyQu4\u002Byd9/bvOSda\u002BKvu6sHh/BYbYFovzGr0AeyW/PWoohYVRaYmGF20WuJOrqRlLr3QaQ5pPnTlJSK5GNKr0k6MQfQG8s16QyHEYT\u002ByWyc0DSwJpRD8OxVFOfDJTkLtB12Kmrk8gnyQAFIVG7A8x0UhljPvv3wozUghpgC18qCj9h3IKTsYYr0Xb36YdOJAGJAn4r8XJJv4qWyrVQgZWyOLcrEliZqr/eiWiy8S4E2jyWmqI748/buX14ziUdaFsipplw0DIW50qQaJ44MG8JD5QU6N7DGia8D8zM5M/z194ia6\u002Bo1dUQIDAQAB"
 }

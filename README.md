@@ -45,7 +45,7 @@ movement rules, what a zone does and the like are yours to define.
   functions. See [Trigger areas](trigger-areas.md).
 - Optional links between rooms (a table in the plugin settings tab).
 - Export: choose a script in the settings tab and the plugin writes an enum of the nodes plus a function with the
-  graph data into it (same name as the script), automatically when you save or leave a room. Validation problems are
+  graph data into it (same name as the script), automatically when you save the project (running or building the game saves it first). Validation problems are
   reported in the Output console.
 - Finding routes: the plugin only describes the graph. [graph-usage.md](graph-usage.md) shows how to list neighbours,
   find the route with the fewest steps in about twenty lines of GML, or find the shortest one with

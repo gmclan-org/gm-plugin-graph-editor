@@ -25,7 +25,7 @@ The examples use the script name `graph_data` and the enum name `Node`. Yours ar
 2. Press **Setup Graphs for this project**. Until you do, the plugin writes nothing into your project.
 3. Pick the **script that receives the generated code** (use a script of its own: it is overwritten on every export).
 4. Draw nodes and edges in a room (room editor toolbar, edit mode). The script is regenerated when you save the project
-   or leave edit mode. **Export now** in the settings does it on demand.
+   (running or building the game saves it first). **Export now** in the settings does it on demand.
 
 That is all: from now on `graph_data()` and the `Node` enum exist in your game.
 
