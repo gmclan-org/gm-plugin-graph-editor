@@ -24,7 +24,7 @@ The examples use the script name `graph_data` and the enum name `Node`. Yours ar
 1. Open a project and choose **Plugins → Routes Graph Settings...**
 2. Press **Setup Graphs for this project**. Until you do, the plugin writes nothing into your project.
 3. Pick the **script that receives the generated code** (use a script of its own: it is overwritten on every export).
-4. Draw nodes and edges in a room (room editor toolbar, edit mode). The script is regenerated when you save the project
+4. Add a graph to a room (**+** in the Layers panel → **Graph**), then draw nodes and edges. The script is regenerated when you save the project
    (running or building the game saves it first). **Export now** in the settings does it on demand.
 
 That is all: from now on `graph_data()` and the `Node` enum exist in your game.
@@ -38,7 +38,7 @@ enum Node { room_a_door, room_a_hall, room_b_door, ... }   // one entry per node
 
 var _g = graph_data();   // builds the data once, returns the SAME struct every time. Do not modify or destroy it.
 
-_g.nodes   // array indexed by the enum value: { room, inst, x, y, tags, props }
+_g.nodes   // array indexed by the enum value: { room, inst, x, y, group, tags, props }
 _g.edges   // array of { a, b, directed, length, props }  - connections inside ONE room
 _g.links   // array of { a, b, directed, props }          - connections between nodes of DIFFERENT rooms
 ```
@@ -49,6 +49,7 @@ _g.links   // array of { a, b, directed, props }          - connections between 
 | `directed` | `false`: you can go both ways. `true`: only `a` → `b` (needs *One-way edges allowed* in the settings) |
 | `length` | distance between the two nodes in pixels (edges only; links have none) |
 | `room` | the room asset the node is in (`room_a`, not a string) |
+| `group` | number of the node's connected group within its room (see [Getting a room](#getting-a-room)) |
 | `inst` | a reference to the linked room instance, or `noone` (only with *Instance linking* on) |
 | `tags`, `props` | what you typed in the Properties window (only with *Tags* / *Properties* on) |
 
@@ -78,17 +79,24 @@ if (_node.props[$ "locked"] ?? false) show_debug_message("closed");
 if (array_contains(_node.tags, "spawn")) show_debug_message("a spawn point");
 ```
 
-**All nodes of a room:**
+<a id="getting-a-room"></a>
+**Everything in one room** - prepared at export, so nothing is searched at run time:
 
 ```gml
-function routes_nodes_in_room(_room) {
-    var _nodes = graph_data().nodes, _out = [];
-    for (var i = 0; i < array_length(_nodes); i++) {
-        if (is_struct(_nodes[i]) && _nodes[i].room == _room) array_push(_out, i);   // i is the enum value
-    }
-    return _out;
+var _r = graph_data_get_room(room);   // undefined when the room has no nodes and no areas
+if (_r != undefined) {
+    _r.nodes    // enum values of the room's nodes
+    _r.edges    // the same structs as in graph_data().edges
+    _r.areas    // the same structs as in graph_data_areas.list
+    _r.groups   // arrays of enum values, one per separate graph in the room
+    show_debug_message($"{array_length(_r.groups)} separate graph(s)");
 }
 ```
+
+A **group** is a set of nodes connected by edges inside the room. It need not be a tree (loops are fine), and a node
+without edges is a group of its own. `nodes[n].group` is the index into `groups`, so two nodes of the same room are
+connected when their `group` is equal. Edge direction and links between rooms are not taken into account: with one-way
+edges, being in one group does not mean you can get from `a` to `b`.
 
 **The node nearest to a point** (for example the player):
 

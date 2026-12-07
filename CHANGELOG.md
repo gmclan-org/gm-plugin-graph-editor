@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.4.0 - 2026-12-07
+
+**Room Editor:**
+
+- A **Routes Graph** row in the Layers panel, with a visibility eye and a settings button. Selecting it starts
+  graph editing; selecting another layer ends it. It replaces the old toolbar buttons.
+- While editing, a list of the room's nodes and areas is shown next to the Layers panel (selection works both ways,
+  double click opens Properties, Delete removes the item).
+- A **Graph** tile in the Create Layer (+) popup adds a graph to the room.
+- A room's whole graph can be deleted from the Layers panel.
+- Tool order changed: Move is first, Disconnect follows Delete.
+- Connections are two-way by default. With one-way connections allowed, the Connect tool has a dropdown to choose
+  the type; one-way edges are violet, with a filled arrow.
+- The Shape tool resizes the selected area when a drag starts on one of its handles.
+
+**Generated code:**
+
+- New `<script>_get_room(room)`: the room's nodes, edges, areas and groups of connected nodes.
+- Nodes have a new `group` field.
+- Areas have new `rectangle_in(left, top, right, bottom)` and `instance_in(inst)` methods.
+- The polygon area constructor takes an additional `outline` argument.
+
 ## v0.3.0 - 2026-12-05
 
 **Breaking changes - check game code that uses trigger areas:**

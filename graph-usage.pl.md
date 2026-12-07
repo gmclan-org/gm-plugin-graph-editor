@@ -24,7 +24,7 @@ Przykłady używają skryptu `graph_data` i enuma `Node`. U ciebie będą to naz
 1. Otwórz projekt i wybierz **Plugins → Routes Graph Settings...**
 2. Kliknij **Setup Graphs for this project**. Dopóki tego nie zrobisz, plugin nie zapisuje nic w projekcie.
 3. Wybierz **skrypt, który przyjmie wygenerowany kod** (użyj osobnego skryptu: jest nadpisywany przy każdym eksporcie).
-4. Rysuj węzły i krawędzie w pokoju (pasek narzędzi edytora pokoju, tryb edycji). Skrypt jest generowany ponownie przy
+4. Dodaj graf do pokoju (**+** w panelu Layers → **Graph**), potem rysuj węzły i krawędzie. Skrypt jest generowany ponownie przy
    zapisie projektu (uruchomienie i budowanie gry najpierw go zapisują). **Export now** w ustawieniach robi to na żądanie.
 
 I tyle: od teraz w grze istnieją `graph_data()` i enum `Node`.
@@ -38,7 +38,7 @@ enum Node { room_a_door, room_a_hall, room_b_door, ... }   // jeden wpis na węz
 
 var _g = graph_data();   // buduje dane raz i za każdym razem zwraca TĘ SAMĄ strukturę. Nie modyfikuj jej i nie niszcz.
 
-_g.nodes   // tablica indeksowana wartością enuma: { room, inst, x, y, tags, props }
+_g.nodes   // tablica indeksowana wartością enuma: { room, inst, x, y, group, tags, props }
 _g.edges   // tablica { a, b, directed, length, props }  - połączenia wewnątrz JEDNEGO pokoju
 _g.links   // tablica { a, b, directed, props }          - połączenia między węzłami RÓŻNYCH pokoi
 ```
@@ -49,6 +49,7 @@ _g.links   // tablica { a, b, directed, props }          - połączenia między 
 | `directed` | `false`: da się iść w obie strony. `true`: tylko `a` → `b` (wymaga *One-way edges allowed* w ustawieniach) |
 | `length` | odległość między węzłami w pikselach (tylko krawędzie; linki jej nie mają) |
 | `room` | zasób pokoju, w którym jest węzeł (`room_a`, nie string) |
+| `group` | numer grupy połączonych węzłów w obrębie pokoju (zob. [Pobieranie pokoju](#pobieranie-pokoju)) |
 | `inst` | referencja do powiązanej instancji pokoju albo `noone` (tylko przy włączonym *Instance linking*) |
 | `tags`, `props` | to, co wpisałeś w oknie Properties (tylko przy włączonych *Tags* / *Properties*) |
 
@@ -78,17 +79,24 @@ if (_node.props[$ "locked"] ?? false) show_debug_message("zamknięte");
 if (array_contains(_node.tags, "spawn")) show_debug_message("punkt startowy");
 ```
 
-**Wszystkie węzły pokoju:**
+<a id="pobieranie-pokoju"></a>
+**Wszystko z jednego pokoju** - przygotowane przy eksporcie, więc w trakcie gry nic nie jest przeszukiwane:
 
 ```gml
-function routes_nodes_in_room(_room) {
-    var _nodes = graph_data().nodes, _out = [];
-    for (var i = 0; i < array_length(_nodes); i++) {
-        if (is_struct(_nodes[i]) && _nodes[i].room == _room) array_push(_out, i);   // i to wartość enuma
-    }
-    return _out;
+var _r = graph_data_get_room(room);   // undefined, gdy pokój nie ma węzłów ani obszarów
+if (_r != undefined) {
+    _r.nodes    // wartości enuma węzłów pokoju
+    _r.edges    // te same struktury co w graph_data().edges
+    _r.areas    // te same struktury co w graph_data_areas.list
+    _r.groups   // tablice wartości enuma, po jednej na każdy osobny graf w pokoju
+    show_debug_message($"osobnych grafów: {array_length(_r.groups)}");
 }
 ```
+
+**Grupa** to zbiór węzłów połączonych krawędziami wewnątrz pokoju. Nie musi być drzewem (pętle są dozwolone), a węzeł
+bez krawędzi tworzy własną grupę. `nodes[n].group` to indeks w `groups`, więc dwa węzły z tego samego pokoju są
+połączone, gdy mają takie samo `group`. Kierunek krawędzi i linki między pokojami nie są brane pod uwagę: przy
+krawędziach jednokierunkowych ta sama grupa nie oznacza, że da się dojść z `a` do `b`.
 
 **Węzeł najbliższy punktowi** (na przykład graczowi):
 

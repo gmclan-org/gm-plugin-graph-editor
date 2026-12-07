@@ -15,15 +15,15 @@ Typical uses: a door or cutscene trigger, a safe zone, a damage field, a camera 
 2. [Naming and editing them](#2-naming-and-editing-them)
 3. [What is exported](#3-what-is-exported)
 4. [Using them in the game](#4-using-them-in-the-game)
-5. [How the test works](#5-how-the-test-works)
+5. [How the tests work](#5-how-the-tests-work)
 6. [Limits](#6-limits)
 
 ---
 
 ## 1. Drawing areas
 
-You need edit mode (the room editor toolbar button, or **Plugins → Routes Graph Settings...** first if the project is
-not set up yet).
+You need edit mode: click the **Routes Graph** row in the Layers panel. A room without a graph has no such row yet:
+add it with **+** → **Graph** (set the project up first in **Plugins → Routes Graph Settings...**).
 
 The **shape button** in the plugin's tool palette has a small arrow attached to it: click the arrow, then pick a shape
 from the strip of icons. The button shows the shape you picked, so the next area is one click away.
@@ -38,6 +38,9 @@ from the strip of icons. The button shows the shape you picked, so the next area
 
 While drawing a triangle or polygon, **right click takes back the last point**. Lines that would cross an existing side
 are refused: a polygon must not cross itself.
+
+Starting a drag on a resize handle of the selected area resizes it instead of drawing; to overlap shapes, start a
+little further away.
 
 Everything snaps to the room's grid like nodes do, and **nothing rotates**: rectangles and ellipses are axis-aligned
 (GameMaker's own `point_in_*` functions have no rotation either). Draw a triangle or polygon if you need a slanted shape.
@@ -93,6 +96,8 @@ Every area is a struct with these fields:
 | `kind` | `"circle"`, `"ellipse"`, `"rectangle"`, `"triangle"` or `"polygon"` |
 | `x1`, `y1`, `x2`, `y2` | the bounding box of the area |
 | `contains(x, y)` | `true` when the point is inside (the border counts as inside) |
+| `rectangle_in(left, top, right, bottom)` | `0` outside, `1` completely inside, `2` partly inside |
+| `instance_in(inst)` | the same for the instance's bounding box (`bbox_left` ... `bbox_bottom`) |
 
 and, depending on the shape:
 
@@ -100,7 +105,7 @@ and, depending on the shape:
 |---|---|
 | circle | `cx`, `cy`, `r` |
 | ellipse | `cx`, `cy`, `rx`, `ry` |
-| triangle, polygon | `tris`: a flat array with 6 numbers (3 points) per triangle |
+| triangle, polygon | `tris`: a flat array with 6 numbers (3 points) per triangle; `outline`: the vertices, x and y each |
 
 All shapes inherit from one constructor, so you can check what you hold:
 
@@ -121,6 +126,18 @@ if (_door.contains(obj_player.x, obj_player.y)) {
     room_goto(room_b);
 }
 ```
+
+**Is an instance in the zone?** The result works like GameMaker's `rectangle_in_*` functions:
+
+```gml
+var _zone = graph_data_areas.by_name.hub_area_1;
+var _in = _zone.instance_in(id);   // pass an instance; an object index checks only its first instance
+if (_in == 1) show_debug_message("completely inside");
+else if (_in == 2) show_debug_message("partly inside");
+```
+
+The areas of one room are also in `graph_data_get_room(room).areas`
+(see [Using the exported graph](graph-usage.md#getting-a-room)).
 
 **Every zone at a point, in the current room** - the list holds the areas of **all** rooms, so filter by `room`:
 
@@ -178,7 +195,7 @@ draw_set_alpha(1);
 
 ---
 
-## 5. How the test works
+## 5. How the tests work
 
 `contains` calls GameMaker's own native functions, so it is fast:
 
@@ -187,6 +204,10 @@ draw_set_alpha(1);
 - **polygon** - the editor cuts the polygon into triangles when it exports (ear clipping), so the game never has to.
   A point is first checked against the bounding box (most points fail here), then against the triangles with
   `point_in_triangle`. It works for **concave** shapes too, such as an arrow or an L.
+
+`rectangle_in` uses `rectangle_in_rectangle`, `rectangle_in_circle` and `rectangle_in_triangle`. GameMaker has no
+function for an ellipse, so that one is calculated. For a polygon, "completely inside" also checks that no side of the
+shape passes through the rectangle.
 
 All the code lives in a handful of constructors (`static` methods), shared by every area, and the data is built once
 the first time you call the function. Four or five areas per room cost nothing noticeable. In our test of 200 000 points
@@ -201,7 +222,7 @@ casting with the same bounding-box shortcut and 0.90 s for ray casting alone.
   in the settings reports anything it cannot export.
 - **No rotation.** Draw the shape in the orientation you need.
 - A **circle or ellipse needs a radius above 0**.
-- The test is **2D, by point**: for an instance you test a position (`x, y`, or its bounding-box corners), not the whole
-  sprite.
+- The tests are **2D**: a point, or a rectangle. `instance_in` uses the instance's bounding box, not its collision
+  mask or sprite.
 - Areas are **stored per room** in the room's `.graph` file and travel with the room when it is renamed or duplicated.
   Deleting all graphs from the settings removes them too.

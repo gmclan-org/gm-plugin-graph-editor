@@ -36,16 +36,26 @@ movement rules, what a zone does and the like are yours to define.
   ([po polsku](trigger-areas.pl.md)).
 - Open **Plugins → Routes Graph Settings...** in a project and press **Setup Graphs for this project** to begin.
 
-- Tools in the room toolbar: add, move, connect, disconnect, change edge direction, properties, delete (right click
+- The graph lives in the Room Editor's **Layers** panel as a **Routes Graph** row. It is not a room layer: nothing is
+  added to the room file.
+  - **+** (Create Layer) → **Graph** adds a graph to the room.
+  - Click the row to edit; click any layer or the UI Folder to stop. Each open room remembers its own choice.
+  - The eye shows or hides the graph, the gear opens the settings.
+  - The trash button, the Delete key, or **Delete Graph** in the row's right click menu, removes the room's graph (after a question).
+- While editing, the panel next to the layers lists the room's nodes and areas: click to select, Delete to remove, double click for
+  properties.
+- Tool palette: move, add, connect (two-way; with one-way edges allowed, its dropdown also offers one-way),
+  change edge direction, draw area, properties, delete, disconnect (right click
   deletes in add/move mode, double click opens properties). Undo/redo uses the IDE's own stack.
 - Nodes have a name, a colour, optional links to room instances, tags and properties; edges can be directed and have
   properties. Node ids are unique across the project and never reused.
 - **Trigger areas**: draw a circle, ellipse, rectangle, triangle or any simple polygon (no rotation, up to 32 points).
-  They are exported as GML objects with `contains(x, y)`, built once and backed by GameMaker's own `point_in_*`
-  functions. See [Trigger areas](trigger-areas.md).
+  They are exported as GML objects with `contains(x, y)`, `rectangle_in(...)` and `instance_in(inst)`, built once
+  and mostly backed by GameMaker's own `point_in_*` and `rectangle_in_*` functions. See [Trigger areas](trigger-areas.md).
 - Optional links between rooms (a table in the plugin settings tab).
 - Export: choose a script in the settings tab and the plugin writes an enum of the nodes plus a function with the
-  graph data into it (same name as the script), automatically when you save the project (running or building the game saves it first). Validation problems are
+  graph data into it (same name as the script), plus `<script>_get_room(room)` with one room's nodes, edges, areas
+  and connected groups, automatically when you save the project (running or building the game saves it first). Validation problems are
   reported in the Output console.
 - Finding routes: the plugin only describes the graph. [graph-usage.md](graph-usage.md) shows how to list neighbours,
   find the route with the fewest steps in about twenty lines of GML, or find the shortest one with

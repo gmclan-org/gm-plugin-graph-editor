@@ -23,8 +23,8 @@ czegoś.
 
 ## 1. Rysowanie obszarów
 
-Potrzebny jest tryb edycji (przycisk na pasku edytora pokoju, a jeśli projekt nie jest jeszcze skonfigurowany, najpierw
-**Plugins → Routes Graph Settings...**).
+Potrzebny jest tryb edycji: kliknij wiersz **Routes Graph** w panelu Layers. Pokój bez grafu nie ma jeszcze tego
+wiersza: dodaj go przez **+** → **Graph** (najpierw skonfiguruj projekt w **Plugins → Routes Graph Settings...**).
 
 **Przycisk kształtu** w palecie narzędzi pluginu ma przyklejoną małą strzałkę: kliknij strzałkę i wybierz kształt z
 rzędu ikon. Przycisk pokazuje wybrany kształt, więc kolejny obszar to jedno kliknięcie.
@@ -53,6 +53,8 @@ wielokąt.
 - **Narzędzie Delete** albo **prawy przycisk** w trybie Add/Move: usuwa obszar.
 - Cofnij i ponów działają dla wszystkiego (to kroki na stosie undo samego IDE).
 - **Prawy przycisk w narzędziu kształtu**, gdy nic nie jest rysowane, wyłącza narzędzie, więc żadne nie jest wybrane.
+- Przeciągnięcie rozpoczęte w narzędziu kształtu na uchwycie zaznaczonego obszaru zmienia jego rozmiar zamiast rysować;
+  żeby kształty się nakładały, zacznij trochę dalej.
 
 ---
 
@@ -95,6 +97,8 @@ Każdy obszar to struktura z polami:
 | `kind` | `"circle"`, `"ellipse"`, `"rectangle"`, `"triangle"` albo `"polygon"` |
 | `x1`, `y1`, `x2`, `y2` | prostokąt otaczający obszar |
 | `contains(x, y)` | `true`, gdy punkt jest w środku (brzeg liczy się jako środek) |
+| `rectangle_in(left, top, right, bottom)` | `0` poza, `1` w całości w środku, `2` częściowo |
+| `instance_in(inst)` | to samo dla prostokąta instancji (`bbox_left` ... `bbox_bottom`) |
 
 oraz zależnie od kształtu:
 
@@ -102,7 +106,7 @@ oraz zależnie od kształtu:
 |---|---|
 | koło | `cx`, `cy`, `r` |
 | elipsa | `cx`, `cy`, `rx`, `ry` |
-| trójkąt, wielokąt | `tris`: płaska tablica, 6 liczb (3 punkty) na trójkąt |
+| trójkąt, wielokąt | `tris`: płaska tablica, 6 liczb (3 punkty) na trójkąt; `outline`: wierzchołki, po x i y |
 
 Wszystkie kształty dziedziczą po jednym konstruktorze, więc można sprawdzić, co się trzyma:
 
@@ -123,6 +127,18 @@ if (_door.contains(obj_player.x, obj_player.y)) {
     room_goto(room_b);
 }
 ```
+
+**Czy instancja jest w strefie?** Wynik działa jak w funkcjach `rectangle_in_*` GameMakera:
+
+```gml
+var _zone = graph_data_areas.by_name.hub_area_1;
+var _in = _zone.instance_in(id);   // przekaż instancję; indeks obiektu sprawdzi tylko jego pierwszą instancję
+if (_in == 1) show_debug_message("w całości w środku");
+else if (_in == 2) show_debug_message("częściowo w środku");
+```
+
+Obszary jednego pokoju są też w `graph_data_get_room(room).areas`
+(zob. [Używanie wyeksportowanego grafu](graph-usage.pl.md#pobieranie-pokoju)).
 
 **Wszystkie strefy w punkcie, w bieżącym pokoju** - lista zawiera obszary **wszystkich** pokoi, więc filtruj po `room`:
 
@@ -190,6 +206,10 @@ draw_set_alpha(1);
   najpierw sprawdzany względem prostokąta otaczającego (większość punktów odpada tutaj), potem względem trójkątów przez
   `point_in_triangle`. Działa także dla kształtów **wklęsłych**, takich jak strzałka albo litera L.
 
+`rectangle_in` korzysta z `rectangle_in_rectangle`, `rectangle_in_circle` i `rectangle_in_triangle`. GameMaker nie ma
+funkcji dla elipsy, więc ta jest liczona. Dla wielokąta „w całości w środku” sprawdza też, czy żaden bok kształtu nie
+przechodzi przez prostokąt.
+
 Cały kod siedzi w kilku konstruktorach (metody `static`), wspólnych dla wszystkich obszarów, a dane są budowane raz, przy
 pierwszym wywołaniu funkcji. Cztery czy pięć obszarów na pokój nic zauważalnie nie kosztuje. W naszym teście 200 000
 punktów względem wielokąta w kształcie strzałki (GameMaker VM) prostokąt otaczający plus trójkąty zajęły około 0,16 s,
@@ -203,6 +223,6 @@ wobec 0,28 s dla ray castingu z tym samym skrótem przez prostokąt otaczający 
   Walidacja w ustawieniach zgłasza wszystko, czego nie da się wyeksportować.
 - **Bez obrotu.** Narysuj kształt w potrzebnej orientacji.
 - **Koło i elipsa wymagają promienia większego od 0.**
-- Test jest **2D, dla punktu**: dla instancji sprawdzasz pozycję (`x, y` albo rogi jej prostokąta), a nie cały sprite.
+- Testy są **2D**: punkt albo prostokąt. `instance_in` używa prostokąta instancji, a nie jej maski kolizji ani sprite'a.
 - Obszary są **przechowywane w pokoju**, w jego pliku `.graph`, i podążają za pokojem przy zmianie nazwy lub
   duplikowaniu. Usunięcie wszystkich grafów w ustawieniach usuwa także je.
